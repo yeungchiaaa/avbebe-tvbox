@@ -1,0 +1,17 @@
+{
+    "sites": [
+        {
+            "key": "avbebe",
+            "name": "Avbebe",
+            "type": 3,
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@main/lib/drpy2.min.js",
+            "ext": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@main/js/avbebe.js",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 0,
+            "changeable": 0
+        }
+    ],
+    "parses": [],
+    "flags": ["avbebe", "52cute"]
+}
