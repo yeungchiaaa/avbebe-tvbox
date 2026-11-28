@@ -155,7 +155,7 @@ function play(flag, id, flags) {
   if (id.indexOf('52cute.com/acg/watch/') > -1) {
     var parts = id.split('watch/');
     var aid = parts[1].split('-')[0];
-    return JSON.stringify({ parse: 0, url: id, header: { 'Referer': HOST + '/archives/' + aid, 'User-Agent': UA } });
+    return JSON.stringify({ parse: 1, url: id, header: { 'Referer': HOST + '/archives/' + aid, 'User-Agent': UA } });
   }
   return JSON.stringify({ parse: 1, url: id, header: { 'Referer': HOST + '/' } });
 }

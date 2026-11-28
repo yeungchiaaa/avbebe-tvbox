@@ -144,7 +144,7 @@ class Spider(Spider):
         if '52cute.com/acg/watch/' in id:
             aid = id.split('watch/')[1].split('-')[0]
             return {
-                'parse': 0,
+                'parse': 1,
                 'url': id,
                 'header': {'Referer': self.host + '/archives/' + aid, 'User-Agent': self.ua},
                 'playUrl': '',
