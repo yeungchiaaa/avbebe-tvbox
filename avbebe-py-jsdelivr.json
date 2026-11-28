@@ -14,7 +14,7 @@
             "key": "18av",
             "name": "18AV",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@44d902642bf4409f72eb49e0d4a48efc986c106b/py/18av.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@0b2f48b8c12652bb44269bddbc366fa328714334/py/av18.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 0,
