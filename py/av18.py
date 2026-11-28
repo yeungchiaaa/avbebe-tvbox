@@ -150,9 +150,19 @@ class Spider(Spider):
         return {'list': videos, 'page': pg}
 
     def playerContent(self, flag, id, vipFlags):
-        # 正片連結藏在加密 JS（mvarr）裡，靜態抓不到 token，
-        # 先以 Web 解析開詳情頁，由內建瀏覽器跑站方播放器播放。
-        return {'parse': 1, 'jx': 1, 'url': id, 'header': {'Referer': self.base + '/', 'User-Agent': self.ua}, 'playUrl': ''}
+        # 18av 正片連結由加密 JS（mvarr）動態產生，靜態抓不到 token；
+        # 用嗅探（parse 1，不帶 jx）讓 FongMi 以 WebView 載入詳情頁並嗅探影片請求。
+        # 同時帶上已同意 TOS 的 cookie，免得彈出條款視窗阻住載入。
+        return {
+            'parse': 1,
+            'url': id,
+            'header': {
+                'Referer': self.base + '/',
+                'User-Agent': self.ua,
+                'Cookie': 'javascript_cookie_AgreeTOS_save1=javascript_cookie_AgreeTOS_save2',
+            },
+            'playUrl': '',
+        }
 
     def localProxy(self, param):
         return None
