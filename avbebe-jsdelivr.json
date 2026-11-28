@@ -4,8 +4,8 @@
             "key": "avbebe",
             "name": "Avbebe",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@main/lib/drpy2.min.js",
-            "ext": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@main/js/avbebe.js",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@4e2cb730d37a3967c6a07c5e057455c538be11da/lib/drpy2.min.js",
+            "ext": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@4e2cb730d37a3967c6a07c5e057455c538be11da/js/avbebe.js",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 0,
@@ -13,5 +13,8 @@
         }
     ],
     "parses": [],
-    "flags": ["avbebe", "52cute"]
+    "flags": [
+        "avbebe",
+        "52cute"
+    ]
 }
