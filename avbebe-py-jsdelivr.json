@@ -4,7 +4,7 @@
             "key": "avbebe",
             "name": "Avbebe",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@f537c4ddcfe40d221b608e3274cf292b8c477e23/py/avbebe.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@ba11612920569348072e7e3bf564d001c54a766d/py/avbebe.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 0,
