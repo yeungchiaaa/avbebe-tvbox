@@ -9,6 +9,16 @@
             "quickSearch": 1,
             "filterable": 0,
             "changeable": 0
+        },
+        {
+            "key": "18av",
+            "name": "18AV",
+            "type": 3,
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@44d902642bf4409f72eb49e0d4a48efc986c106b/py/18av.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 0,
+            "changeable": 0
         }
     ],
     "parses": [
@@ -20,6 +30,7 @@
     ],
     "flags": [
         "avbebe",
-        "52cute"
+        "52cute",
+        "18av"
     ]
 }
