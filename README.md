@@ -1,0 +1,40 @@
+# Avbebe TVBox 源
+
+Avbebe.com 的 TVBox（drpy）設定檔，2026-11-28 以 drpy2 3.9.52 實機驗證過。
+
+## 用法
+
+在 TVBox（FongMi 等支援 drpy 的版本）→ 設定 → 配置地址，貼上：
+
+```
+https://raw.githubusercontent.com/yeungchiaaa/avbebe-tvbox/main/avbebe.json
+```
+
+重新載入後，源列表會出現「Avbebe」。
+
+## 檔案
+
+```
+avbebe-tvbox/
+├── avbebe.json        # TVBox 設定檔
+├── js/
+│   └── avbebe.js      # drpy 規則
+└── lib/
+    └── drpy2.min.js   # drpy 引擎
+```
+
+## 已驗證（2026-11-28，drpy2 實機跑過）
+
+- 首頁推薦、10 個分類第 1／2 頁（每頁 36 則）、搜尋
+- 詳情頁標題、海報、簡介、播放清單
+- 動畫類：直接播 `52cute.com` 的 m3u8，已帶上 `Referer: https://avbebe.com/archives/{文章ID}`（不帶會 403）
+- AI／華語類：多集 `play.52cute.com/e/{代碼}`，由 TVBox 內建嗅探播放
+
+分類：新番、動畫卡通、3D動畫、泡麵番、高清中字、馬賽克破解、高清素人、華語AV、華語AI長劇、華語AI短劇，支援搜尋。
+
+## 限制
+
+- 網站無登入牆、無 Cloudflare 驗證；廣告很多，規則只取文章連結，已過濾廣告。
+- 漫畫類文章沒有影片，點開會沒有可播集數。
+- 網站改版（改 HTML 結構或換播放器）時規則可能失效，到時要再更新 `js/avbebe.js`。
+- 僅供個人學習使用。
