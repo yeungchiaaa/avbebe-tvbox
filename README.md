@@ -38,3 +38,9 @@ avbebe-tvbox/
 - 漫畫類文章沒有影片，點開會沒有可播集數。
 - 網站改版（改 HTML 結構或換播放器）時規則可能失效，到時要再更新 `js/avbebe.js`。
 - 僅供個人學習使用。
+
+## T3 原生寫法（推薦）
+`js/avbebe-t3.js` 是不依賴 drpy2 引擎的 FongMi/TVBox T3 spider，
+只用 FongMi 注入的 `req` 與 `assets://js/lib/cat.js` 的 cheerio，
+並 export `__jsEvalReturn()`。設定檔 `avbebe-t3.json` 的 api 直接指到它，
+不需要 ext。drpy 版（`avbebe.json` + `lib/drpy2.min.js`）保留作備用。
