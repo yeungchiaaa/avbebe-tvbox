@@ -44,3 +44,7 @@ avbebe-tvbox/
 只用 FongMi 注入的 `req` 與 `assets://js/lib/cat.js` 的 cheerio，
 並 export `__jsEvalReturn()`。設定檔 `avbebe-t3.json` 的 api 直接指到它，
 不需要 ext。drpy 版（`avbebe.json` + `lib/drpy2.min.js`）保留作備用。
+
+## Python 版（需先在 App 模組頁安裝 Python 模組）
+`py/avbebe.py` 是 FongMi Python spider（`base.spider.Spider`），設定檔 `avbebe-py.json`
+的 api 直接指到它。只用 `requests` + 正則解析，不依賴 drpy 或 QuickJS。

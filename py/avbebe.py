@@ -1,0 +1,155 @@
+# -*- coding: utf-8 -*-
+# Avbebe - FongMi/TVBox Python spider
+# 用法：TVBox 配置 sites[].type=3, api 指向本文件 URL（不需要 ext）
+# 注意：須先在 App 的「模組」頁安裝 Python 模組，否則 py 爬蟲無法載入
+# 站點：https://avbebe.com（WordPress，公開可讀）
+# 播放來源：
+#   - 動畫類：Flowplayer data-item 內的 https://52cute.com/acg/watch/{文章ID}-480/playlist.m3u8
+#     （52cute m3u8 防盜鏈：請求須帶 Referer: https://avbebe.com/archives/{文章ID}）
+#   - AI / 華語類：content 內多集 <iframe src="https://play.52cute.com/e/{代碼}">，由 TVBox 嗅探播放
+import re
+import html
+import requests
+from urllib.parse import quote
+from base.spider import Spider
+
+
+class Spider(Spider):
+    def getName(self):
+        return "Avbebe"
+
+    def init(self, extend=""):
+        self.host = 'https://avbebe.com'
+        self.ua = 'Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36'
+        self.header = {'User-Agent': self.ua, 'Referer': self.host + '/'}
+        self.timeout = 20
+        self.session = requests.Session()
+        self.session.headers.update(self.header)
+        self.cats = [
+            ('new', '新番'),
+            ('h%E5%8B%95%E7%95%AB%E5%BD%B1%E7%89%87', '動畫卡通'),
+            ('3d%E5%8B%95%E7%95%AB', '3D動畫'),
+            ('%e6%b3%a1%e9%ba%b5%e7%95%aa', '泡麵番'),
+            ('%e9%ab%98%e6%b8%85%e4%b8%ad%e5%ad%97', '高清中字'),
+            ('%e9%a6%ac%e8%b3%bd%e5%85%8b%e7%a0%b4%e8%a7%a3', '馬賽克破解'),
+            ('%e9%ab%98%e6%b8%85%e7%b4%a0%e4%ba%ba', '高清素人'),
+            ('%e8%8f%af%e8%aa%9eav', '華語AV'),
+            ('%e8%8f%af%e8%aa%9e%e6%88%90%e4%ba%baai-%e9%95%b7%e5%8a%87', '華語AI長劇'),
+            ('%e8%8f%af%e8%aa%9e%e6%88%90%e4%ba%baai-%e7%9f%ad%e5%8a%87', '華語AI短劇'),
+        ]
+
+    def _get(self, url):
+        try:
+            r = self.session.get(url, timeout=self.timeout)
+            r.encoding = 'utf-8'
+            return r.text if r.status_code == 200 else ''
+        except Exception:
+            return ''
+
+    def _parse_list(self, html_text):
+        videos = []
+        for m in re.finditer(r'<article[^>]*class="[^"]*jeg_post[^"]*"[^>]*>(.*?)</article>', html_text, re.S):
+            block = m.group(1)
+            tm = re.search(r'jeg_post_title[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
+            if not tm:
+                continue
+            href = tm.group(1)
+            name = html.unescape(re.sub(r'<[^>]+>', '', tm.group(2))).strip()
+            pm = re.search(r'jeg_thumb[^>]*>.*?<img[^>]*data-src="([^"]+)"', block, re.S)
+            pic = pm.group(1) if pm else ''
+            dm = re.search(r'jeg_meta_date[^>]*>\s*<a[^>]*>([^<]*)</a>', block, re.S)
+            remarks = dm.group(1).strip() if dm else ''
+            if href and name:
+                videos.append({'vod_id': href, 'vod_name': name, 'vod_pic': pic, 'vod_remarks': remarks})
+        return videos
+
+    def isVideoFormat(self, url):
+        return bool(re.search(r'\.(m3u8|mp4|flv|avi|mkv|ts)(\?|$)', url, re.I))
+
+    def manualVideoCheck(self):
+        return False
+
+    def homeContent(self, filter):
+        classes = [{'type_id': s, 'type_name': n} for s, n in self.cats]
+        return {'class': classes, 'list': []}
+
+    def homeVideoContent(self):
+        html_text = self._get(self.host + '/archives/category/new/page/1')
+        return {'list': self._parse_list(html_text)}
+
+    def categoryContent(self, tid, pg, filter, extend):
+        pg = int(pg) if pg else 1
+        html_text = self._get(self.host + '/archives/category/' + tid + '/page/' + str(pg))
+        videos = self._parse_list(html_text)
+        return {'list': videos, 'page': pg, 'pagecount': pg + 1 if videos else pg, 'limit': 36, 'total': 999}
+
+    def detailContent(self, ids):
+        url = ids[0] if isinstance(ids, list) else ids
+        html_text = self._get(url)
+
+        def og(prop):
+            m = re.search(r'<meta[^>]+property="' + prop + r'"[^>]+content="([^"]*)"', html_text)
+            return html.unescape(m.group(1)).strip() if m else ''
+
+        name = og('og:title')
+        pic = og('og:image')
+        desc = og('og:description')
+        remarks = og('article:published_time')
+        play_from = ''
+        play_url = ''
+        i = html_text.find('playlist.m3u8')
+        if i > -1:
+            s = html_text.rfind('https', 0, i)
+            raw = html_text[s:i + 13]
+            m3u8 = raw.replace('\\', '')
+            play_from = '在线播放'
+            play_url = '播放$' + m3u8
+        else:
+            eps = []
+            for cm in re.finditer(r'<iframe[^>]*>', html_text):
+                tag = cm.group(0)
+                sm = re.search(r'play\.52cute\.com/e/([A-Za-z0-9]+)', tag)
+                if not sm:
+                    continue
+                code = sm.group(1)
+                ep_name = '第' + str(len(eps) + 1) + '集'
+                tm = re.search(r'title="([^"]*)"', tag)
+                if tm:
+                    tt = tm.group(1)
+                    dash = tt.rfind('-')
+                    num = re.sub(r'[^0-9]', '', tt[dash + 1:]) if dash > -1 else ''
+                    if num:
+                        ep_name = '第' + num + '集'
+                eps.append(ep_name + '$https://play.52cute.com/e/' + code)
+            play_from = '选集'
+            play_url = '#'.join(eps)
+        vod = {
+            'vod_id': url,
+            'vod_name': name or '未知',
+            'vod_pic': pic,
+            'vod_content': desc,
+            'vod_remarks': remarks,
+            'vod_play_from': play_from,
+            'vod_play_url': play_url,
+        }
+        return {'list': [vod]}
+
+    def searchContent(self, key, quick, pg="1"):
+        pg = int(pg) if pg else 1
+        html_text = self._get(self.host + '/page/' + str(pg) + '?s=' + quote(key))
+        videos = self._parse_list(html_text)
+        return {'list': videos, 'page': pg}
+
+    def playerContent(self, flag, id, vipFlags):
+        if '52cute.com/acg/watch/' in id:
+            aid = id.split('watch/')[1].split('-')[0]
+            return {
+                'parse': 0,
+                'url': id,
+                'header': {'Referer': self.host + '/archives/' + aid, 'User-Agent': self.ua},
+                'playUrl': '',
+            }
+        return {'parse': 1, 'url': id, 'header': {'Referer': self.host + '/'}, 'playUrl': ''}
+
+    def localProxy(self, param):
+        return None
