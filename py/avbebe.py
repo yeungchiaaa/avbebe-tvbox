@@ -140,6 +140,37 @@ class Spider(Spider):
         videos = self._parse_list(html_text)
         return {'list': videos, 'page': pg}
 
+    def _refresh_playlist(self, iframe_url):
+        # iframe 影片：抓 data-refresh-credential + data-playback-host，
+        # POST https://play.52cute.com/refresh 換一條新的可播 m3u8。
+        # 注意：新連結綁定請求來源 IP，須由用家裝置（FongMi）即時呼叫才有效。
+        try:
+            page = self._get(iframe_url)
+            cm = re.search(r'data-refresh-credential="([^"]+)"', page)
+            hm = re.search(r'data-playback-host="([^"]+)"', page)
+            if not cm or not hm:
+                return ''
+            headers = {
+                'Content-Type': 'application/json',
+                'Accept': '*/*',
+                'Accept-Language': 'en-US,en;q=0.9',
+                'Origin': 'https://play.52cute.com',
+                'Referer': iframe_url,
+                'Sec-Fetch-Dest': 'empty',
+                'Sec-Fetch-Mode': 'cors',
+                'Sec-Fetch-Site': 'same-origin',
+                'User-Agent': self.ua,
+            }
+            r = self.session.post(
+                'https://play.52cute.com/refresh',
+                json={'credential': cm.group(1), 'host': hm.group(1), 'host_failed': False},
+                headers=headers, timeout=20)
+            if r.status_code == 200:
+                return r.json().get('playlist', '') or ''
+        except Exception:
+            pass
+        return ''
+
     def playerContent(self, flag, id, vipFlags):
         if '52cute.com/acg/watch/' in id:
             aid = id.split('watch/')[1].split('-')[0]
@@ -147,6 +178,15 @@ class Spider(Spider):
                 'parse': 1,
                 'url': id,
                 'header': {'Referer': self.host + '/archives/' + aid, 'User-Agent': self.ua},
+                'playUrl': '',
+            }
+        # iframe（多集/AI）：先用 /refresh 換直接可播的 m3u8；失敗則退回 Web 解析
+        pl = self._refresh_playlist(id)
+        if pl:
+            return {
+                'parse': 1,
+                'url': pl,
+                'header': {'Referer': id, 'User-Agent': self.ua},
                 'playUrl': '',
             }
         return {'parse': 1, 'jx': 1, 'url': id, 'header': {'Referer': self.host + '/'}, 'playUrl': ''}
