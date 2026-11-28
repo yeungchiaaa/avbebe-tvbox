@@ -11,7 +11,13 @@
             "changeable": 0
         }
     ],
-    "parses": [],
+    "parses": [
+        {
+            "name": "Web",
+            "type": 3,
+            "url": "Web"
+        }
+    ],
     "flags": [
         "avbebe",
         "52cute"
