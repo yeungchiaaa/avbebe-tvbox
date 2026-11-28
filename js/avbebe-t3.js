@@ -157,7 +157,7 @@ function play(flag, id, flags) {
     var aid = parts[1].split('-')[0];
     return JSON.stringify({ parse: 1, url: id, header: { 'Referer': HOST + '/archives/' + aid, 'User-Agent': UA } });
   }
-  return JSON.stringify({ parse: 1, url: id, header: { 'Referer': HOST + '/' } });
+  return JSON.stringify({ parse: 1, jx: 1, url: id, header: { 'Referer': HOST + '/' } });
 }
 
 function isVideoFormat(url) {

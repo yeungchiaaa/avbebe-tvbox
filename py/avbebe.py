@@ -149,7 +149,7 @@ class Spider(Spider):
                 'header': {'Referer': self.host + '/archives/' + aid, 'User-Agent': self.ua},
                 'playUrl': '',
             }
-        return {'parse': 1, 'url': id, 'header': {'Referer': self.host + '/'}, 'playUrl': ''}
+        return {'parse': 1, 'jx': 1, 'url': id, 'header': {'Referer': self.host + '/'}, 'playUrl': ''}
 
     def localProxy(self, param):
         return None

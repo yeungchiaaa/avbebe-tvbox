@@ -31,6 +31,8 @@ var rule = {
         if (parts.length > 1) {
             var id = parts[1].split('-')[0];
             input = {parse: 1, jx: 0, url: input, header: {'Referer': 'https://avbebe.com/archives/' + id, 'User-Agent': 'Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36'}};
+        } else if (input.indexOf('play.52cute.com/e/') > -1) {
+            input = {parse: 1, jx: 1, url: input, header: {'Referer': 'https://avbebe.com/'}};
         }
     `,
     推荐: 'article.jeg_post;.jeg_post_title a&&Text;.jeg_thumb img&&data-src;.jeg_meta_date a&&Text;.jeg_post_title a&&href',
