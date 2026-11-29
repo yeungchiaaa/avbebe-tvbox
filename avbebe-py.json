@@ -17,7 +17,7 @@
             "api": "https://raw.githubusercontent.com/yeungchiaaa/avbebe-tvbox/main/py/av18.py",
             "searchable": 1,
             "quickSearch": 1,
-            "filterable": 0,
+            "filterable": 1,
             "changeable": 0
         }
     ],

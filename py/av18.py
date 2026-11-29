@@ -8,10 +8,14 @@
 # 詳情：/{分類}_content/{數字ID}/{番號}.html（動畫類：/animation_content/{ID}/content.html）
 # 播放說明：
 #   - 正片連結藏在加密的 JS 變數 mvarr 裡，靜態 HTML 抓不到 token，
-#     因此 playerContent 先以 Web 解析回傳詳情頁，由 FongMi 內建瀏覽器開網頁播放器播放
+#     因此 playerContent 用嗅探（parse 1，不帶 jx）讓 FongMi 以 WebView
+#     載入詳情頁並嗅探影片請求，同時帶上已同意 TOS 的 cookie。
 #     （瀏覽器實測：play.php 內嵌 Plyr 播放器可正常播放，m3u8 在 streamfastpro.com CDN，
 #      無 Referer / IP 綁定，抓回即 200）
 #   - 若日後找到 mvarr 的靜態來源，可再升級為直接回傳 m3u8
+# 排序：列表預設由新到舊；篩選「由舊到新」時以總頁數倒推頁碼
+#   （分頁列有尾頁連結，可直接讀出總頁數，如有碼類 8798 頁），
+#   日期顯示在每部片的備註（vod_remarks），即海報左下角的日期
 import re
 import html
 import requests
@@ -43,6 +47,7 @@ class Spider(Spider):
             ('tdAnimation', 'H 3D動畫'),
             ('dt', '國產自拍'),
         ]
+        self._page_totals = {}
 
     def _get(self, url):
         try:
@@ -72,6 +77,19 @@ class Spider(Spider):
                 videos.append({'vod_id': href, 'vod_name': name, 'vod_pic': pic, 'vod_remarks': remarks})
         return videos
 
+    def _get_total_pages(self, html_text):
+        # 分頁列有尾頁連結（如 /censored_list/all/8798.html），取最大頁碼即總頁數
+        nums = [int(n) for n in re.findall(r'_list/all/(\d+)\.html', html_text)]
+        return max(nums) if nums else 0
+
+    def _fetch_list_page(self, tid, pg):
+        html_text = self._get(self.base + '/' + tid + '_list/all/' + str(pg) + '.html')
+        videos = self._parse_list(html_text)
+        total = self._get_total_pages(html_text)
+        if total:
+            self._page_totals[tid] = total
+        return videos, total
+
     def isVideoFormat(self, url):
         return bool(re.search(r'\.(m3u8|mp4|flv|avi|mkv|ts)(\?|$)', url, re.I))
 
@@ -80,7 +98,12 @@ class Spider(Spider):
 
     def homeContent(self, filter):
         classes = [{'type_id': s, 'type_name': n} for s, n in self.cats]
-        return {'class': classes, 'list': []}
+        sort_filter = [{'key': 'sort', 'name': '排序', 'value': [
+            {'n': '由新到舊', 'v': 'desc'},
+            {'n': '由舊到新', 'v': 'asc'},
+        ]}]
+        filters = {s: sort_filter for s, _ in self.cats}
+        return {'class': classes, 'filters': filters, 'list': []}
 
     def homeVideoContent(self):
         html_text = self._get(self.base + '/')
@@ -88,9 +111,28 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg) if pg else 1
-        html_text = self._get(self.base + '/' + tid + '_list/all/' + str(pg) + '.html')
-        videos = self._parse_list(html_text)
-        return {'list': videos, 'page': pg, 'pagecount': pg + 1 if videos else pg, 'limit': 24, 'total': 99999}
+        sort = 'desc'
+        if isinstance(extend, dict):
+            sort = extend.get('sort', 'desc') or 'desc'
+        if sort == 'asc':
+            # 由舊到新：以總頁數倒推，asc 第 pg 頁 = 站方第 (total - pg + 1) 頁
+            total = self._page_totals.get(tid, 0)
+            if not total:
+                # 未知總頁數：先抓第 1 頁讀分頁列
+                _, total = self._fetch_list_page(tid, 1)
+            if total:
+                target = total - pg + 1
+                if target < 1:
+                    target = 1
+                videos, _ = self._fetch_list_page(tid, target)
+                return {'list': videos, 'page': pg, 'pagecount': total, 'limit': 24, 'total': total * 24}
+            # 讀唔到總頁數：退而求其次，將本頁倒序
+            videos, _ = self._fetch_list_page(tid, pg)
+            videos.reverse()
+            return {'list': videos, 'page': pg, 'pagecount': pg + 1 if videos else pg, 'limit': 24, 'total': 99999}
+        videos, total = self._fetch_list_page(tid, pg)
+        pagecount = total if total else (pg + 1 if videos else pg)
+        return {'list': videos, 'page': pg, 'pagecount': pagecount, 'limit': 24, 'total': (total * 24 if total else 99999)}
 
     def detailContent(self, ids):
         url = ids[0] if isinstance(ids, list) else ids
