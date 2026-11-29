@@ -4,10 +4,10 @@
             "key": "avbebe",
             "name": "Avbebe",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@ba11612920569348072e7e3bf564d001c54a766d/py/avbebe.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@9c9beec6b7b2e563775a0d14e609823cbff68086/py/avbebe.py",
             "searchable": 1,
             "quickSearch": 1,
-            "filterable": 0,
+            "filterable": 1,
             "changeable": 0
         },
         {
