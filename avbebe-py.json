@@ -19,16 +19,6 @@
             "quickSearch": 1,
             "filterable": 1,
             "changeable": 0
-        },
-        {
-            "key": "supjav",
-            "name": "SupJav",
-            "type": 3,
-            "api": "https://raw.githubusercontent.com/yeungchiaaa/avbebe-tvbox/main/py/supjav.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1,
-            "changeable": 0
         }
     ],
     "parses": [
@@ -41,7 +31,6 @@
     "flags": [
         "avbebe",
         "52cute",
-        "18av",
-        "supjav"
+        "18av"
     ]
 }
