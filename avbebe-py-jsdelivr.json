@@ -14,10 +14,10 @@
             "key": "18av",
             "name": "18AV",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@11420934470581724e0f406dd9478607f495f272/py/av18.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@2b43b6da728e6b169adf5bb1dee5ea8b099868f4/py/av18.py",
             "searchable": 1,
             "quickSearch": 1,
-            "filterable": 0,
+            "filterable": 1,
             "changeable": 0
         }
     ],
