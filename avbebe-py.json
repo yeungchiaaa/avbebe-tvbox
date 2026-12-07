@@ -19,6 +19,16 @@
             "quickSearch": 1,
             "filterable": 1,
             "changeable": 0
+        },
+        {
+            "key": "xhamster",
+            "name": "xHamster",
+            "type": 3,
+            "api": "https://raw.githubusercontent.com/yeungchiaaa/avbebe-tvbox/main/py/xhamster.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 0
         }
     ],
     "parses": [
@@ -31,6 +41,7 @@
     "flags": [
         "avbebe",
         "52cute",
-        "18av"
+        "18av",
+        "xhamster"
     ]
 }
