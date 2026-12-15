@@ -21,6 +21,7 @@ import re
 import html
 import json
 import datetime
+import time
 import requests
 from urllib.parse import quote
 from base.spider import Spider
@@ -73,8 +74,10 @@ class Spider(Spider):
         ]
 
     def _get(self, url):
+        self._last_status = 0
         try:
             r = self.session.get(url, timeout=self.timeout)
+            self._last_status = r.status_code
             r.encoding = 'utf-8'
             return r.text if r.status_code == 200 else ''
         except Exception:
@@ -153,9 +156,11 @@ class Spider(Spider):
         return videos
 
     def _fetch_videos(self, url):
-        # 站方偶爾回傳無列表資料的輕量版頁面（限流），空結果時重試一次
+        # 輕量版頁面（200 但無列表）等 2 秒重試一次；
+        # 403 係短暫限流，即時重試只會延長限流，直接回空，等用戶稍後再入
         videos = self._parse_list(self._get(url))
-        if not videos:
+        if not videos and getattr(self, '_last_status', 0) == 200:
+            time.sleep(2)
             videos = self._parse_list(self._get(url))
         return videos
 
@@ -258,8 +263,9 @@ class Spider(Spider):
         if hm:
             m3u8 = html.unescape(hm.group(1))
 
-        if not mp4 and not m3u8:
-            # 可能撞正輕量版頁面，重抓一次
+        if not mp4 and not m3u8 and getattr(self, '_last_status', 0) == 200:
+            # 可能撞正輕量版頁面，等 2 秒重抓一次（403 限流唔即時重試）
+            time.sleep(2)
             html_text = self._get(url)
             mm = re.search(r'<video[^>]+src="(https://video[^"]+\.mp4)"', html_text)
             if mm:
