@@ -29,6 +29,16 @@
             "quickSearch": 1,
             "filterable": 1,
             "changeable": 0
+        },
+        {
+            "key": "pppporn",
+            "name": "PPP.Porn",
+            "type": 3,
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@fd9b2908fa660180c80b782d86ff8816bd6d33c7/py/pppporn.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 0
         }
     ],
     "parses": [
@@ -42,6 +52,8 @@
         "avbebe",
         "52cute",
         "18av",
-        "xhamster"
+        "xhamster",
+        "ppp",
+        "cdnlab"
     ]
 }
