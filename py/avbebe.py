@@ -38,7 +38,6 @@ class Spider(Spider):
             ('%e9%ab%98%e6%b8%85%e7%b4%a0%e4%ba%ba', '高清素人'),
             ('%e8%8f%af%e8%aa%9eav', '華語AV'),
             ('%e8%8f%af%e8%aa%9e%e6%88%90%e4%ba%baai%e5%8a%87', '華語成人AI劇'),
-            ('%e8%8f%af%e8%aa%9e%e7%94%b7%e5%90%8cai%e5%8a%87', '華語男同AI劇'),
         ]
         self._page_totals = {}
 
