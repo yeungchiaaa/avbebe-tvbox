@@ -18,31 +18,43 @@
             "key": "18av",
             "name": "18AV",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@2b43b6da728e6b169adf5bb1dee5ea8b099868f4/py/av18.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@7f56b171f79f142986de017c7682ef116efc7185/py/av18.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.57
+            }
         },
         {
             "key": "xhamster",
             "name": "xHamster",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@6c631e16db805aac3a75a38a5b66002e6d32fbd8/py/xhamster.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@7f56b171f79f142986de017c7682ef116efc7185/py/xhamster.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.57
+            }
         },
         {
             "key": "pppporn",
             "name": "PPP.Porn",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@fd9b2908fa660180c80b782d86ff8816bd6d33c7/py/pppporn.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@7f56b171f79f142986de017c7682ef116efc7185/py/pppporn.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.57
+            }
         }
     ],
     "parses": [
