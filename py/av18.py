@@ -74,7 +74,7 @@ class Spider(Spider):
             if href and name:
                 if href.startswith('/'):
                     href = self.host + href
-                videos.append({'vod_id': href, 'vod_name': name, 'vod_pic': pic, 'vod_remarks': remarks})
+                videos.append({'vod_id': href, 'vod_name': name, 'vod_pic': pic, 'vod_remarks': remarks, 'land': 1, 'ratio': 1.57})
         return videos
 
     def _get_total_pages(self, html_text):

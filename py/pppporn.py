@@ -116,6 +116,8 @@ class Spider(Spider):
                 'vod_name': name,
                 'vod_pic': html.unescape(pic),
                 'vod_remarks': remarks,
+                'land': 1,
+                'ratio': 1.57,
             })
         return videos
 

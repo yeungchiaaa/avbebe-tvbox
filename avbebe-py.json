@@ -22,7 +22,11 @@
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.57
+            }
         },
         {
             "key": "xhamster",
@@ -32,7 +36,11 @@
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.57
+            }
         },
         {
             "key": "pppporn",
@@ -42,7 +50,11 @@
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.57
+            }
         }
     ],
     "parses": [
