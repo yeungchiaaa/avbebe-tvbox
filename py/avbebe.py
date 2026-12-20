@@ -74,7 +74,7 @@ class Spider(Spider):
             dm = re.search(r'jeg_meta_date[^>]*>.*?<a[^>]*>(?:<[^>]+>)*\s*([^<]+)</a>', block, re.S)
             remarks = dm.group(1).strip() if dm else ''
             if href and name:
-                videos.append({'vod_id': href, 'vod_name': name, 'vod_pic': pic, 'vod_remarks': remarks})
+                videos.append({'vod_id': href, 'vod_name': name, 'vod_pic': pic, 'vod_remarks': remarks, 'land': 1, 'ratio': 1.57})
         return videos
 
     def _get_total_pages(self, html_text):
