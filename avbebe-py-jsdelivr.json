@@ -4,11 +4,15 @@
             "key": "avbebe",
             "name": "Avbebe",
             "type": 3,
-            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@9c9beec6b7b2e563775a0d14e609823cbff68086/py/avbebe.py",
+            "api": "https://cdn.jsdelivr.net/gh/yeungchiaaa/avbebe-tvbox@7c6ae4c9d3bf30d47304b0ebf5ee47f3694046a1/py/avbebe.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1,
-            "changeable": 0
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.4
+            }
         },
         {
             "key": "18av",
