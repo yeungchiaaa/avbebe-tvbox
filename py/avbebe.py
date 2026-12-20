@@ -37,8 +37,8 @@ class Spider(Spider):
             ('%e9%a6%ac%e8%b3%bd%e5%85%8b%e7%a0%b4%e8%a7%a3', '馬賽克破解'),
             ('%e9%ab%98%e6%b8%85%e7%b4%a0%e4%ba%ba', '高清素人'),
             ('%e8%8f%af%e8%aa%9eav', '華語AV'),
-            ('%e8%8f%af%e8%aa%9e%e6%88%90%e4%ba%baai-%e9%95%b7%e5%8a%87', '華語AI長劇'),
-            ('%e8%8f%af%e8%aa%9e%e6%88%90%e4%ba%baai-%e7%9f%ad%e5%8a%87', '華語AI短劇'),
+            ('%e8%8f%af%e8%aa%9e%e6%88%90%e4%ba%baai%e5%8a%87', '華語成人AI劇'),
+            ('%e8%8f%af%e8%aa%9e%e7%94%b7%e5%90%8cai%e5%8a%87', '華語男同AI劇'),
         ]
         self._page_totals = {}
 
