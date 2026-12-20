@@ -50,6 +50,14 @@ class Spider(Spider):
         except Exception:
             return ''
 
+    def _full_pic(self, url):
+        # WordPress 縮圖 URL 帶 -{寬}x{高} 後綴（如 -350x250.webp），
+        # 去掉後綴即原圖，較大較清。後綴須喺副檔名前、數字x數字，
+        # 避免誤傷檔名本身含類似字樣嘅情況；無後綴照舊。
+        if not url:
+            return url
+        return re.sub(r'-\d+x\d+(\.[A-Za-z0-9]+)(\?.*)?$', r'\1\2', url)
+
     def _parse_list(self, html_text):
         videos = []
         for m in re.finditer(r'<article[^>]*class="[^"]*jeg_post[^"]*"[^>]*>(.*?)</article>', html_text, re.S):
@@ -60,7 +68,7 @@ class Spider(Spider):
             href = tm.group(1)
             name = html.unescape(re.sub(r'<[^>]+>', '', tm.group(2))).strip()
             pm = re.search(r'jeg_thumb[^>]*>.*?<img[^>]*data-src="([^"]+)"', block, re.S)
-            pic = pm.group(1) if pm else ''
+            pic = self._full_pic(pm.group(1)) if pm else ''
             # 日期：<div class="jeg_meta_date"><a><i class="fa fa-clock-o"></i> 27 11 月, 2026</a></div>
             # <a> 內有 <i> 圖示，須先跳過內層標籤再取日期文字
             dm = re.search(r'jeg_meta_date[^>]*>.*?<a[^>]*>(?:<[^>]+>)*\s*([^<]+)</a>', block, re.S)
@@ -135,7 +143,7 @@ class Spider(Spider):
             return html.unescape(m.group(1)).strip() if m else ''
 
         name = og('og:title')
-        pic = og('og:image')
+        pic = self._full_pic(og('og:image'))
         desc = og('og:description')
         remarks = og('article:published_time')
         play_from = ''
